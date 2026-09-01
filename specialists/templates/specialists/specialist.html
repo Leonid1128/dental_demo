@@ -1,0 +1,314 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load crispy_forms_filters %}
+{% block extrastyle %}
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="{% static 'index/js/validate.js' %}"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.your-class').slick({
+                dots: true,
+                infinite: true,
+                speed: 300,
+                slidesToShow: 4,
+                slidesToScroll: 4,
+                responsive: [
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 3,
+                            infinite: true,
+                            dots: true
+                        }
+                    },
+                    {
+                        breakpoint: 800,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 2
+                        }
+                    },
+                    {
+                        breakpoint: 600,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <div class="container mt-4 pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item"><a href="{% url 'specialists:specialist_list' %}"
+                                                       class="breadcrumb-link">Специалисты</a>
+                        </li>
+                        <li class="breadcrumb-item active"
+                            aria-current="page">{{ specialist.last_name }} {{ specialist.first_name }} {{ specialist.patronymic }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-8 col-lg-6 col-md-10 col-sm-10">
+                    {% if messages %}
+                        <ul class="messages p-0">
+                            {% for message in messages %}
+
+                                <div class="alert alert-success {{ message.tags }}" role="alert">
+                                    <h5 class="alert-heading">{{ message }}</h5>
+                                    <p>Спасибо за отзыв</p>
+                                </div>
+
+                            {% endfor %}
+                        </ul>
+
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="container full-wrapper py-4 px-xl-5 px-lg-4 px-md-3 px-sm-2 mb-xl-5 mb-4">
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h2 class="popular-services-title">
+                        <img src="{% static 'index/img/folder.svg' %}" alt="">
+                        Карта врача
+                    </h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-4 col-md-12 col-sm-12 d-flex justify-content-md-center justify-content-sm-center justify-content-xl-start align-items-center">
+                    <img src="{{ specialist.photo.url }}"
+                         alt="{{ specialist.last_name }} {{ specialist.first_name }} {{ specialist.patronymic }}"
+                         class="img-fluid specialist-photo">
+                </div>
+                <div class="col-xl-8 col-md-12 col-sm-12 py-4">
+                    <div class="d-flex flex-column text-center text-xl-start text-lg-center text-md-center text-sm-center specialist-specialist-info">
+                        <h1 class="specialist-specialist-name">
+                            {{ specialist.last_name }} {{ specialist.first_name }} {{ specialist.patronymic }}
+                        </h1>
+                        <p>
+                            {{ specialist.specialization }}
+                        </p>
+
+                        <div style="font-size: clamp(16px, 1.8vw, 18px)!important;"
+                             class="specialist-specialist-info"> {{ specialist.description|safe }}</div>
+
+                        {#                        <p class="mt-2">#}
+                        {#                            {{ specialist.diplomas|safe }}#}
+                        {#                        </p>#}
+
+                    </div>
+                    <div class="d-flex flex-xl-row flex-md-column flex-sm-column justify-content-xl-start justify-content-md-center justify-content-sm-center mt-5 specialist-buttons-wrapper">
+                        <button type="button"
+                                class="btn specialist-sign-up-button me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-center mt-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#exampleModal1">
+                            Записаться
+                        </button>
+
+                        <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                             aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                                <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                    <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                            aria-label="Close">
+                                    </button>
+                                    <h3 class="align-self-center" style="font-weight: 500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                             class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd"
+                                                  d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                        </svg>
+                                        Запишитесь на прием
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                             class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd"
+                                                  d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                        </svg>
+                                    </h3>
+
+
+                                    <div class="modal-body text-center">
+                                        <p class="modal-phone">+7 (000) 000-00-00</p>
+                                        <p class="modal-phone">+7 (000) 000-00-01</p>
+                                        
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                                 fill="#25d366" class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="specialist-set-review-button align-self-center mt-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">
+                            Оставить отзыв
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container full-wrapper px-5 py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="popular-services-title">
+                        <img src="{% static 'index/img/paper.svg' %}" alt="">
+                        Сертификаты
+                    </h2>
+                </div>
+            </div>
+            <script>
+                window.addEventListener('load', function () {
+                    baguetteBox.run('.gallery-1');
+                });
+            </script>
+            <style>
+                .slick-prev:before {
+                    color: #ECECEC;
+                    font-size: 35px;
+                }
+
+                .slick-next:before {
+                    color: #ECECEC;
+                    font-size: 35px;
+                }
+            </style>
+            <div class="gallery-1 px-xl-5">
+                <div class="your-class px-xl-5 px-md-3 py-xl-2 py-md-2">
+                    {% for i in specialist.certificates.all %}
+                        <a href="{{ i.image.url }}">
+                            <img src="{{ i.image.url }}" class="img-fluid specialist-gallery-photo mx-auto p-2">
+                        </a>
+
+                    {% empty %}
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <br>
+
+    <div class="container little-wrapper p-5 pb-3 mb-4 mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="popular-services-title">
+                    <img src="{% static 'index/img/chat.svg' %}" alt="">
+                    Отзывы
+                </h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for r in reviews %}
+                <div class="col-xl-6 col-md-12 col-sm-12 d-flex flex-row justify-content-center">
+                    <div class="index-review-card w-100 mb-3">
+                        <div class="d-flex flex-column align-items-start p-4 pb-2">
+                            <h2 class="index-review-text">
+                                {% for i in rating %}
+                                    {{ i }}
+                                {% endfor %}
+                            </h2>
+                            <p class="index-review-text w-5">
+                                {{ r.review_text }}
+                            </p>
+                            <p class="index-review-username">
+                                {{ r.username }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+
+
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                    <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                    <h3 class="align-self-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#AE4792"
+                             class="bi bi-arrow-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                  d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                        </svg>
+                        Ваш отзыв
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#AE4792"
+                             class="bi bi-arrow-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                  d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                        </svg>
+                    </h3>
+                    <div class="modal-body">
+                        <form method="POST" class="my-5 customValid" novalidate>
+                            {% csrf_token %}
+                            <div>
+                                {{ form.username }}
+                                <div class="invalid-feedback feedback-pos mb-3">
+                                    Заполните это поле
+                                </div>
+                            </div>
+                            <div>
+                                {{ form.review_text }}
+                                <div class="invalid-feedback feedback-pos mb-3 mt-2">
+                                    Заполните это поле
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-center mt-3">
+                                <button type="submit"
+                                        class="btn set-review-button"
+                                        value="validate">Оставить отзыв
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row mt-5 w-100 d-flex flex-sm-column flex-xl-row flex-md-row justify-content-center">
+            <div class="col-xl-12 col-md-12 col-sm-12 d-flex justify-content-center">
+                <button type="button" class="btn set-review-button" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">
+                    Оставить отзыв
+                </button>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

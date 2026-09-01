@@ -1,0 +1,618 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block extrastyle %}
+    <link rel="stylesheet" href="{% static 'index/css/beerSlider.css' %}">
+{% endblock %}
+{% block content %}
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+    <section style="margin-top: 84px; margin-bottom: 30px; background-color: #AE4792">
+        <div class="container service-first-slide-container mt-4 pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2" style="height: 653px">
+            <div class="d-flex mx-auto">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb mt-4 px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper bg-white">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item active"
+                            aria-current="page">{{ title }}
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-5">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="color: white">Ортопедия и<br> протезирование</h1>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button service_button_animate mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="background:transparent; color: white; font-size: 16px; border: 1px solid white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Отправить заявку
+                    </button>
+
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                            <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                                <h3 class="align-self-center" style="font-weight: 500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                    Запишитесь на прием
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                </h3>
+
+
+                                <div class="modal-body text-center">
+                                    <p class="modal-phone">+7 (000) 000-00-00</p>
+                                    <p class="modal-phone">+7 (000) 000-00-01</p>
+                                    
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#25d366"
+                                             class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: -92px; background: transparent">
+                    <img src="{% static 'index/img/slider_ortodonty.png' %}" alt=""
+                         style="top: -20px; left: -10px; max-height: 90%; z-index: 2" class="slider_image">
+                    <div style="position: absolute; z-index: 1; bottom: 150px">
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section style="margin-top: 0px;">
+        <div class="container mb-5 py-xl-4 py-lg-3 py-md-2 py-sm-2">
+            <div class="row py-xl-4 py-lg-3 py-md-2 py-sm-2">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center text-sm-center my-3"
+                        style="color: var(--base-color2);">В клинике DENTAL DEMO</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3"
+                       style="max-width: 820px;">Разработан индивидуальный подход к протезированию на основе
+                        знаний полученных из многочисленных обучений по всему миру.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3"
+                       style="max-width: 820px;">
+                         закончила курс профессора Славичека в Вене. Она сочетает
+                        многогранный подход к каждому человеку. Многие пациенты навсегда решили свои проблемы с ВНЧС.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3"
+                       style="max-width: 820px;">Без предварительной диагностики мы не приступаем к лечению
+                        Использование кинезиологии и остеопатии дали положительный результат в купировании болей,
+                        связанных с дисфункцией миофункциональной.</p>
+
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex justify-content-end skull d-xl-flex d-lg-flex d-md-none d-sm-none">
+                    <div class="service_image my-4">
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="service-between-line" style="z-index: -1">
+        <div style="position: relative; left: 70vw; bottom: 436px">
+            <svg width="571" height="316" viewBox="0 0 571 316" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <rect width="627" height="316" rx="14" fill="#AE4792"></rect>
+            </svg>
+        </div>
+    </div>
+    <div class="service-between-line" style="z-index: -1">
+        <div style="position: relative; left: 78vw; bottom: 632px">
+            <img src="{% static 'index/img/orthopedy_skull.png' %}" alt=""
+                 class="right_service_image_no_relative" style="width: 100%; left: 7vw; right: 0">
+
+        </div>
+    </div>
+
+    <section style="margin-top: 0; background-color: #AE4792">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center text-sm-center mb-3"
+                        style="color: white; font-size: calc(1.8vw + 10px)">С чего начинается наша работа?</h1>
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-5"
+                       style="color: white; max-width: 880px">
+                        -Пальпация мышц<br>
+                        -Функциональные пробы<br>
+                        -Фотопротоколирование<br>
+                        -Снятие слепков или сканирование зубной дуги<br>
+                        -Индивидуальное изготовление дэпрограматора<br>
+                        -Анализ моделей и полученных результатов<br>
+                        -Предварительный макет и оценка эстетики.<br>
+                        -Далее пациенту будет предложено несколько вариантов реабилитации.
+                    </p>
+
+
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 d-flex justify-content-xl-end justify-content-lg-end justify-content-md-center justify-content-sm-center align-items-center therapy_left_pic_wrapper">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthodonty_pare.png' %}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-4">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 text-sm-center my-3"
+                        style="color: #AE4792;">Коронки и вкладки</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 820px;">Вкладки, изготавливаемые в зуботехнической лаборатории,
+                        представляют собой пломбу или реставрацию, которая точно прилегает к родному зубу. В нашей
+                        клинике мы используем современный внутриротовой сканер для создания вкладок. Это позволяет
+                        достичь идеального прилегания керамической вкладки к зубной поверхности, снижая риск повторного
+                        кариеса.</p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 820px; ">
+                        Также, мы применяем передовую технологию 3D сканирования, которая позволяет изготовить вкладку
+                        быстро и без необходимости делать слепки. Это значительно ускоряет процесс и облегчает пациентам
+                        процедуру. </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <div id="slider4" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/ortoafter.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/otthopedics_slider.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section style="margin-top: 0px; background-color: #AE4792">
+        <div class="container mb-5 mt-5">
+            <div class="row">
+                <div class="col-12 d-flex flex-column justify-content-center align-center p-4 mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center text-sm-center mb-3"
+                        style="color: white;">Основные показания к протезированию</h1>
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-5"
+                       style="color: white; max-width: 880px">Установка коронок рекомендуется в следующих случаях:<br>
+                        - При значительной степени повреждения зуба<br>
+                        - При частичном отсутствии стенок зуба<br>
+                        - При наличии больших пломб<br>
+                        - После проведения депульпации зуба<br>
+
+                    </p>
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-2 mb-5"
+                       style="color: white; max-width: 880px">
+                        Коронка не только укрепляет зуб, предотвращая его дальнейшее разрушение, но и восстанавливает
+                        его полную жевательную функцию.
+                    </p>
+
+                    <div style="position: absolute; z-index: 1; left: 87%" class="fullscreen_circle_background">
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none"
+                             style="position: relative; bottom: 20px"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                    <div style="position: absolute; z-index: 1; left: 84%" class="fullscreen_circle_background">
+                        <svg width="302" height="584" viewBox="0 0 302 584" fill="none"
+                             style="position: relative; bottom: 20px"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.1" cx="292" cy="292" r="292" fill="white"></circle>
+                        </svg>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-4">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 540px">
+                        С использованием безметалловой упрочненной керамики мы можем восстановить эстетику улыбки и
+                        обеспечить долговечность без риска появления серой границы у десны.
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_first_pic.png' %}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <div class="row d-flex flex-column-reverse flex-xl-row flex-lg-row flex-md-column-reverse flex-sm-column-reverse">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center align-items-center">
+                    <div class="service_image">
+                        <div id="slider2" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/someaf.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/sombef.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-4 justify-content-center align-items-center">
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 580px">Мостовидный протез – это один из давних и проверенных методов для
+                        протезирования зубов. Он заключается в установке протеза, который получает опору от двух
+                        соседних
+                        зубов. Современные технологии позволяют сохранить целостность опорных зубов без необходимости
+                        удаления нерва.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 100px; background-color: #AE4792">
+        <div class="container mb-5 py-xl-4 py-lg-3 py-md-2 py-sm-2">
+            <div class="row py-xl-4 py-lg-3 py-md-2 py-sm-2">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                        style="color: white;">Виниры</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 820px; color:white">Микропротезирование, включающее виниры, вкладки, является
+                        передовым методом в несъемном протезировании в эстетической стоматологии.
+
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 820px; color:white">Виниры представляют собой облицовку зубов с использованием
+                        тончайшего слоя керамики. Этот метод
+                        отличается тем, что не требует значительного удаления зубной ткани.
+                    </p>
+
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex justify-content-center justify-content-xl-end justify-content-lg-end justify-content-md-center justify-content-sm-center align-items-center">
+                    <div class="service_image my-4">
+                        <img src="{% static 'index/img/orthiopedics_vinir.png' %}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-4">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_title text-xl-start text-lg-start text-md-center pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 text-sm-center my-3"
+                        style="color: #AE4792;">Показания к винирам</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: 820px; ">- Изменение цвета зубов навсегда<br>
+                        - Устранение пятен, трещин эмали<br>
+                        - Исправление или изменение формы зубов<br>
+                        - Удлинение зубов<br>
+                        - Закрытие промежутков между зубами<br>
+                        - Укрепление зубов со сколами и стираемостью</p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image">
+                        <div id="slider0" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/orthopedy_slider_after.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/orthopedy_slider_before.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {#    <section style="margin-top: 0;">#}
+    {#        <div class="container mb-4">#}
+    {#            <div class="row pt-3">#}
+    {#                <h1 class="service_title text-xl-start text-lg-start text-md-center pt-4 text-sm-center my-3"#}
+    {#                    style="color: #AE4792;">Показания к винирам</h1>#}
+    {#                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">#}
+    {#                    <div class="service_image mt-4">#}
+    {#                        <img src="{% static 'index/img/orthopedics_protesing_types1.png' %}" style="border-radius: 0"#}
+    {#                             alt="" class="right_service_image_no_relative">#}
+    {#                    </div>#}
+    {#                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"#}
+    {#                       style="max-width: 820px; color:#AE4792">#}
+    {#                        Безметалловая керамика на имплантатах#}
+    {#                    </p>#}
+    {#                </div>#}
+    {#                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">#}
+    {#                    <div class="service_image mt-4">#}
+    {#                        <img src="{% static 'index/img/orthopedics_protesing_types1.png' %}" style="border-radius: 0"#}
+    {#                             alt="" class="right_service_image_no_relative">#}
+    {#                    </div>#}
+    {#                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"#}
+    {#                       style="max-width: 820px; color:#AE4792">#}
+    {#                        Виниры#}
+    {#                    </p>#}
+    {#                </div>#}
+    {#                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">#}
+    {#                    <div class="service_image mt-4">#}
+    {#                        <img src="{% static 'index/img/orthopedics_protesing_types2.png' %}" style="border-radius: 0"#}
+    {#                             alt="" class="right_service_image_no_relative">#}
+    {#                    </div>#}
+    {#                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"#}
+    {#                       style="max-width: 820px; color:#AE4792">#}
+    {#                        Съемные протезы с фиксацией на имплантаты#}
+    {#                    </p>#}
+    {#                </div>#}
+    {#                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">#}
+    {#                    <div class="service_image mt-4">#}
+    {#                        <img src="{% static 'index/img/orthopedics_protesing_types3.png' %}" style="border-radius: 0"#}
+    {#                             alt="" class="right_service_image_no_relative">#}
+    {#                    </div>#}
+    {#                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"#}
+    {#                       style="max-width: 820px; color:#AE4792">#}
+    {#                        Мостовидные несъемные протезы на имплантатах#}
+    {#                    </p>#}
+    {#                </div>#}
+    {#            </div>#}
+    {#        </div>#}
+    {#    </section>#}
+
+    <section style="margin-top: 50px;">
+        <div class="container mb-4 mt-3">
+            <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 text-xl-start text-lg-start text-md-center text-sm-center">
+                Виды протезирования на имплантах:</h1>
+            <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                Имплантат был изобретен в 1952 году. Это отличная замена корня зуба. В зависимости от
+                клинической ситуации ортопедическая конструкция на имплантах может быть различной.<br>
+            </p>
+            <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                Варианты:</p>
+            <p class="service_description ps-4" style="line-height: 140%;">
+                1. Одиночно стоящий имплантат. Коронка Emax винтовая фиксация.<br>
+                2. Одиночно стоящий имплантат. Коронка металлокерамика, фиксация цементная на индивидуальном
+                абатменте.<br>
+                3. Мостовидный протез с опорой на имплантаты. Абатменты индивидуальные титановые.<br>
+                4. Мостовидный протез с опорой на имплантаты. Абатменты индивидуальные циркониевые.<br>
+                5. Условно сьемный протез, фиксация на мультиюниты.<br>
+                6. Сьемный протез с опорой на имплантаты.<br>
+            </p>
+            <div class="row mt-4">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types1_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types1_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types2_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types2_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types3_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types3_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types4_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types4_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types5_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types5_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        До
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types6_1.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                    <h2 class="text-center mt-4" style="font-size: 30px; color: var(--base-color2)">
+                        После
+                    </h2>
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthopedics_types6_2.png' %}" alt="" style="border-radius: 0"
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-4 mt-4">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 text-xl-start text-lg-start text-md-center text-sm-center">
+                        Осложнения при протезировании на имплантатах.</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        Симптомы проблем с имплантатами чаще всего не выражены и поэтому пациенты обращаются не сразу к
+                        стоматологу. Различают осложнения воспалительного характера и механического.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-0">
+                        Воспалительные:<br>
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center ps-4">
+                        -мукозит<br>
+                        -переимплантит<br>
+
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-0">
+                        Механические:<br>
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center ps-4">
+                        -перелом винта<br>
+                        -перелом имплантата
+
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        Воспаление возникает из-за плохой гигиены вокруг имплантата и конструкции в полости рта
+                        (формирователь десны, коронка, локатор)
+                        Перелом винта или имплантата возникает из-за перегрузки в этой области (потеря жевательных
+                        зубов, бруксизм, выраженная неосевая нагрузка в сочетании с вышеперечисленными проблемами)
+                    </p>
+
+
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex flex-column justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <div id="slider8" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/seclsast.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/fitstLast.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service_image mt-4">
+                        <div id="slider9" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/lastsekslide.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/lastSecslide.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_services_cart py-xl-5 py-lg-4 py-md-3 py-sm-2"
+             style="background-image: url({% static 'index/img/cart_from_services.png' %}); margin-top: 100px;">
+        <div class="container service_map_container ps-xl-5 ps-lg-5 ps-md-0 ps-sm-0 d-flex justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center my-xl-5 my-lg-4 my-md-3 my-sm-2">
+            <div class="contacts-cart p-3 ms-xl-5 ms-lg-5 ms-md-0 ms-sm-0 d-flex flex-column justify-content-start align-items-start p-5"
+                 style="background-color: white; height: auto; width: fit-content;">
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                    <img src="{% static 'index/img/phone.svg' %}" alt="" class="me-2">
+                    Телефон
+                </h2>
+                <p class="contacts-cart-content">
+                    +7 (000) 000-00-00
+                    <br>
+                    +7 (000) 000-00-01
+                </p>
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center mt-4">
+                    <img src="{% static 'index/img/time_circle.svg' %}" alt="" class="me-2">
+                    График работы
+                </h2>
+                <p class="contacts-cart-content">
+                    Пн-Пт: с 09:00 до 18:00
+                </p>
+                <button type="button"
+                        class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                        style="font-size: 16px"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal1">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'index/js/beerSlider.js' %}"></script>
+    <script>
+        for (let i = 0; i <= 10; i++) {
+            new BeerSlider(document.getElementById(`slider${i}`));
+        }
+    </script>
+{% endblock %}

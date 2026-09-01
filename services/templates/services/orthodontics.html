@@ -1,0 +1,549 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block extrastyle %}
+    <link rel="stylesheet" href="{% static 'index/css/beerSlider.css' %}">
+{% endblock %}
+{% block content %}
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+    <section style="margin-top: 84px; margin-bottom: 30px; background-color: #AE4792">
+        <div class="container service-first-slide-container mt-4 pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2" style="height: 653px">
+            <div class="d-flex mx-auto">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb mt-4 px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper bg-white">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item active"
+                            aria-current="page">{{ title }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-5">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="color: white">Ортодонтия</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="color: white">
+                        Исправление прикуса и создание улыбки мечты — процедура очень индивидуальная, требует
+                        тщательного планирования. Тип брекет-системы и срок лечения зависят от степени тяжести аномалии,
+                        особенностей строения черепа и здоровья зубов.
+                    </p>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button service_button_animate mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="background:transparent; color: white; font-size: 16px; border: 1px solid white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Отправить заявку
+                    </button>
+
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                            <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                                <h3 class="align-self-center" style="font-weight: 500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                    Запишитесь на прием
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                </h3>
+
+
+                                <div class="modal-body text-center">
+                                    <p class="modal-phone">+7 (000) 000-00-00</p>
+                                    <p class="modal-phone">+7 (000) 000-00-01</p>
+                                    
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#25d366"
+                                             class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: -92px; background: transparent">
+                    <img src="{% static 'index/img/slider_orthopedics.png' %}" alt=""
+                         style="top: 52px; left: 25px; max-height: 90%; z-index: 2" class="slider_image">
+                    <div style="position: absolute; z-index: 1; bottom: 50px">
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section style="margin-top: 100px;">
+        <div class="container mb-5 prevention-warnings-wrapper">
+            <div class="row">
+                <div class="col-12 d-flex flex-column justify-content-center align-items-center text-center p-3 my-xl-5 my-lg-4 my-md-3 my-sm-2">
+                    <p class="service_description text-white fw-bold prevention-warnings-title"
+                       style="max-width: 1300px; font-size: calc(1.8vw + 10px)">В стоматологической
+                        клинике "DENTAL DEMO" мы внедрили в работу современные методы лечения</p>
+                    <p class="service_description text-white prevention-warnings mt-3"
+                       style="max-width: 1300px">
+                        Работая с 2000 года было пролечено более тысячи пациентов разного возраста. Наблюдая за
+                        отдаленными результатами мы оставили в работе самые эффективные методы лечения. Благодаря
+                        многочисленным обучениям разработала уникальную авторскую методику
+                        "Вырасти ребенка с красивой улыбкой".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-4 justify-content-center">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="font-size: calc(1.7vw + 10px);">
+                        Давайте же познакомимся какие методы лечения доступны</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        Раннее лечение детей. Аппараты разной конфигурации, но они работают в сочетании с грамотным
+                        миофункциональным подходом
+                    </p>
+                    <h1 class="service_bordered_title mt-xl-4 mt-4 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center">
+                        Пластинки</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        - это раннее лечение которое показано для улучшения роста скелета, чаще мы не работаем с
+                        поворотами зубов, мы направляем рост ребенка и контролируем этот процесс. В своей практике
+                        используем такие аппараты: Марка Росса (винт Хайрекс), аппарат Френкеля, пластинка с винтом
+                        Бертони, при этом имеется ряд функциональных особенностей в устройстве аппаратов, которые дают
+                        шикарный результат. Однако если на аппарате не получаем результата, то вероятнее всего пациент
+                        не выполняет назначения.
+                    </p>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="font-size: 16px"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Записаться
+                    </button>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthodontics_1.png' %}" alt=""
+                             class="orthodontics_pic right_service_image"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0;">
+        <div class="container mb-4">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-3 justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-lg-3 mt-md-2 mt-sm-2 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center">
+                        Брекеты</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        <span style="color: #AE4792; font-weight: 600;">Самолигирующиеся брекеты</span> H4 производятся
+                        американской компанией OC Orthodontics. Продукция этой
+                        компании популярна во всем мире. Модель H4 является безлигатурной. Силовая металлическая дуга
+                        крепится на небольшие замочки. Ее плавное и беспрепятственное скольжение обеспечивает плавную
+                        естественность процессу движения зубных элементов. Брекет-система H4 изготовлена из
+                        гипоаллергенной гибридной смолы медицинского сплава - Hybrid Resin. Он биосовместим с тканями
+                        организма и безопасен для эмали.
+                    </p>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="font-size: 16px"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Записаться
+                    </button>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/orthodontics_2.png' %}" alt=""
+                             class="orthodontics_pic right_service_image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 20px;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-3 mb-3">
+            <div class="row d-flex text-xl-start text-lg-start text-md-center text-sm-center orthodontics_marked_text"
+                 style="max-width: 970px">
+                <h1 class="h2 my-3" style="color: #AE4792; font-weight: 600; ">Показания:</h1>
+                <p class="service_description" style="line-height: 140%;">
+                    — смещение челюстей относительно друг друга;<br>
+                    — скученность;<br>
+                    — миграция зубов из-за раннего удаления зубов;<br>
+                    — аномальные межзубные промежутки: диастема и трема;<br>
+                    — необходимость протезирования при нарушении зубного ряда, аномалии размеров и формы зубов;<br>
+                    — другие окклюзионные дефекты.</p>
+                <h1 class="h4 my-3" style="color: #AE4792; font-weight: 600;">Осложнения и противопоказания:</h1>
+                <p class="service_description" style="line-height: 140%;">
+                    — кариес и пародонтит, при плохой гигиене;<br>
+                    — натертости слизистой и гипераплазия десны;<br>
+                    — резорбция корней в пределах физиологической нормы или патологической;<br>
+                    — рецессии десны и резорбция кости. (тонкий биотип кости и слизистой).
+                </p>
+
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-lg-3 mt-md-2 mt-sm-2 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center">
+                        Элайнеры</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        Это современный высокотехнологичный метод для лечения взрослых и детей. Это новая методика в
+                        ортодонтии, альтернатива брекетам. Если раньше для выравнивания зубов в стоматологии применялись
+                        только брекеты, сейчас можно поставить удобные и эстетичные элайнеры
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="color: #AE4792;">
+                        Как проходит установка элайнеров у нас в клинике:
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        1. Врач назначает рентгенологическое исследование - <u>КЛКТ</u>. (Внимание: перед любым
+                        ортодонтическим
+                        лечением нужно вылечить все зубы у терапевта.) Врач собирает подробные данные о состоянии
+                        прикуса пациента – делает оттиски, гипсовые модели, окклюзионный шаблон. Для точной диагностики
+                        необходимо сделать фотографии лица пациента с разных ракурсов и фотографии зубных рядов.Прежде
+                        чем установить элайнеры, вы с вашим врачом-ортодонтом обсудите план лечения, в том числе
+                        финансовый: будет определена цена лечения, сроки.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        2. Проводится 3D сканирование челюстей на высокотехнологичном сканере Itero.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        3. Дальше следует отправка собранных материалов компании-производителю элайнеров. Зубной техник
+                        с помощью 3D-моделирования создает прототип настоящих зубов пациента и моделирует желаемый
+                        результат.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        4. Когда элайнеры готовы, пациент примеряет стартовую капу на приеме у врача, получает несколько
+                        наборов для самостоятельной замены и подробные рекомендации.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        5. На зубы по специальному шаблону могут быть установлены аттачмены (для хорошей сцепки с
+                        зубом), в конце лечения они безопасно снимаются
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <div id="slider" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/orthodontics_after.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/orthodontics_before.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 90px;">
+        <div class="container mb-5">
+            <div class="row">
+                <h1 class="service_title text-center mb-5 pb-3">Частые вопросы:</h1>
+                <div class="accordion" id="accordionPrevention">
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                                    style="border-radius: 58px">
+                                - Как выглядят на зубах?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show prevention-accordion-text"
+                             aria-labelledby="headingOne"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Элайнеры – это ортодонтические съемные конструкции. Капы изготовлены из прозрачного
+                                пластика, очень легкие и практически незаметны на зубах.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                - Как работают?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Принцип действия: капы из прозрачного пластика мягко оказывают давление на зубы. Капа
+                                немного корректирует положение зубов, перемещая их в нужном направлении на 0,2 - 0,25 мм
+                                за один шаг (одну пару кап). Постепенно изо дня в день, зубы становятся ровнее.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                - Как чистить элайнеры?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Уход за элайнерами очень прост. Вы должны аккуратно чистить капы мягкой зубной щеткой с
+                                небольшим количеством пасты. Нужно очищать элайнеры перед каждым использованием. Конечно
+                                же, снимать и надевать капы вы должны чистыми руками.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                - Как снимать?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Для получения лучшего эффекта элайнеры для зубов нужно носить не менее 22 часов в сутки.
+                                Через некоторое время пациент привыкает к капам и забывает о них. Элайнеры не мешают
+                                общению. Поэтому снимать их нужно только для приёма пищи и гигиенических процедур.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingSix">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                - Сколько носить?
+                            </button>
+                        </h2>
+                        <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Срок лечения зависит от масштаба, сложности и вида патологии и может достигать 24
+                                месяцев и более.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingSeven">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                - Можно ли при пародонтите и пародонтозе лечится на элайнерах?
+                            </button>
+                        </h2>
+                        <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Да. После снятия острой фазы воспаления, нормализации домашнего ухода и под контролем
+                                пародонтолога.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingEight">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                                - Сколько дней носится 1 элайнер?
+                            </button>
+                        </h2>
+                        <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Меняются каждые 10 дней.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .prevention-accordion {
+                margin-bottom: 20px;
+                border: 1px solid #7D7D7D;
+                border-radius: 58px;
+                padding: 15px;
+            }
+
+            .accordion-body, .accordion-button {
+                color: #100F0F;
+                font-size: calc(0.8vw + 12px);
+                font-style: normal;
+                font-weight: 300;
+                line-height: 104.9%;
+            }
+
+            .accordion-item:first-of-type, .accordion-item:last-of-type, .accordion-button {
+                border-top-left-radius: 58px;
+                border-top-right-radius: 58px;
+                border-bottom-left-radius: 58px;
+                border-bottom-right-radius: 58px;
+            }
+
+            .accordion-button:not(.collapsed) {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+            .accordion-button:focus {
+                border-color: transparent;
+                box-shadow: none;
+            }
+
+            .accordion-item:not(:first-of-type) {
+                border-top: 1px solid #7D7D7D;
+            }
+
+            .prevention-accordion-header {
+                border-radius: 58px;
+            }
+
+            .prevention-accordion-text {
+                border-radius: 58px;
+            }
+        </style>
+    </section>
+
+    <section style="margin-top: 20px;">
+        <div class="container mb-5">
+            <div class="row d-flex text-xl-start text-lg-start text-md-center text-sm-center orthodontics_marked_text"
+                 style="max-width: 970px">
+                <h1 class="h1 my-3" style="color: #AE4792; font-weight: 600; ">Показания к применению</h1>
+                <style>
+                    .chertoch {
+                        list-style: none;
+                    }
+
+                    .chertoch li:before {
+                        content: "—";
+                        position: relative;
+                        left: -5px;
+                    }
+                </style>
+                <ul class="service_description ps-5 chertoch" style="line-height: 140%; text-align: start">
+                    <li>Если у вас есть промежутки между зубами. Установка элайнеров поможет закрыть тремы или диастемы
+                        .
+                    </li>
+                    <li>Если есть скученность зубов, зубы повернуты вокруг своей оси. Элайнеры сделают зубной ряд
+                        ровным.
+                    </li>
+                    <li>При подготовке к имплантации (чтобы освободить место для зубов) и протезированию.</li>
+                    <li>Также элайнеры эффективны при некоторых патологиях прикуса: перекрестный, открытый, прямой.
+                        Однако
+                        есть случаи, когда для исправления прикуса рекомендуются именно брекеты. Это будет решаться
+                        ортодонтом на очном осмотре.
+                    </li>
+                </ul>
+                <h1 class="h1 my-3" style="color: #AE4792; font-weight: 600;">Осложнения и противопоказания:</h1>
+                <ul class="service_description ps-5 ms-3 chertoch" style="line-height: 140%; text-align: start">
+                    <li>Наличие зубного камня;</li>
+                    <li>Деструкция костной ткани альвеолы;</li>
+                    <li>Заболевания пародонта в острой форме;</li>
+                    <li>Скелетные аномалии челюсти;</li>
+                    <li>Заболевания ВНЧС;</li>
+                    <li>Острая форма кариеса;</li>
+                    <li>Тяжелые соматические расстройства;</li>
+                </ul>
+
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                style="max-width: 1200px">
+                Помимо самих брекетов для исправления прикуса используются:</h1>
+            <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-4">
+
+                    <p class="service_description text-start mt-4">
+                        - Межчелюстные эластики – резиночки, которые пациенты сами ежедневно меняют на новые и строго
+                        выполняют рекомендации по времени ношения и направлению их натяжения;<br>
+                        - корректоры прикуса и аппараты;<br>
+                        - многопетлевая дуга;<br>
+                        - микроимпланты и д.р.
+                    </p>
+
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <div id="slider1" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/orthodontics_end_slider_after.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/orthodontics_end_slider_before.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="section_services_cart py-xl-5 py-lg-4 py-md-3 py-sm-2"
+             style="background-image: url({% static 'index/img/cart_from_services.png' %}); margin-top: 100px;">
+        <div class="container service_map_container ps-xl-5 ps-lg-5 ps-md-0 ps-sm-0 d-flex justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center my-xl-5 my-lg-4 my-md-3 my-sm-2">
+            <div class="contacts-cart p-3 ms-xl-5 ms-lg-5 ms-md-0 ms-sm-0 d-flex flex-column justify-content-start align-items-start p-5"
+                 style="background-color: white; height: auto; width: fit-content;">
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                    <img src="{% static 'index/img/phone.svg' %}" alt="" class="me-2">
+                    Телефон
+                </h2>
+                <p class="contacts-cart-content">
+                    +7 (000) 000-00-00
+                    <br>
+                    +7 (000) 000-00-01
+                </p>
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center mt-4">
+                    <img src="{% static 'index/img/time_circle.svg' %}" alt="" class="me-2">
+                    График работы
+                </h2>
+                <p class="contacts-cart-content">
+                    Пн-Пт: с 09:00 до 18:00
+                </p>
+                <button type="button"
+                        class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                        style="font-size: 16px"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal1">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'index/js/beerSlider.js' %}"></script>
+    <script>
+        new BeerSlider(document.getElementById(`slider`));
+        new BeerSlider(document.getElementById(`slider1`));
+    </script>
+{% endblock %}

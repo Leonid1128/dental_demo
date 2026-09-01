@@ -1,0 +1,59 @@
+{% extends "admin/index.html" %}
+{% load reviews_counter %}
+
+{% comment %}{% block extrastyle %}
+    {{ block.super }}
+    {# --- custom styles --- #}
+{% endblock %}{% endcomment %}
+
+{% block content %}
+    <div class="custom_block" style="margin-bottom: 15px;">
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <a href="{% url 'moderation:moderation_answers' %}" class="doc_admin_link">Ответы на вопросы
+
+            </a>
+            <p class="numberCircle">{% questions_count %}</p>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <a href="{% url 'moderation:moderation_reviews' %}" class="doc_admin_link">Модерация отзывов
+
+            </a>
+            <p class="numberCircle">{% reviews_count %}</p>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <a href="{% url 'moderation:moderation_specialist_reviews' %}" class="doc_admin_link">Модерация отзывов
+                специалистов
+            </a>
+            <p class="numberCircle">{% reviews_specialist_count %}</p>
+        </div>
+        <script>
+            let count = document.getElementsByClassName("numberCircle")
+            for (let i = 0; i < count.length; i++) {
+                if (count[i].innerHTML === '0') {
+                    count[i].style.display = 'none'
+                }
+            }
+        </script>
+        <style>
+            .doc_admin_link:hover, .doc_admin_link:active, .doc_admin_link:focus {
+                opacity: 0.75;
+            }
+
+            .numberCircle {
+                border-radius: 50%;
+                width: 12px;
+                height: 12px;
+                padding: 8px;
+                margin-left: 10px;
+                background: crimson;
+                border: 2px solid crimson;
+                color: white !important;
+                text-align: center;
+
+                font: 12px Arial, sans-serif;
+            }
+        </style>
+    </div>
+
+    {{ block.super }}
+{% endblock %}

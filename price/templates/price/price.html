@@ -1,0 +1,107 @@
+{% extends 'index/base.html' %}
+{% load static %}
+
+{% block content %}
+<section>
+    <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+        <div class="d-flex mx-auto mt-4">
+            <nav style="--bs-breadcrumb-divider: '>';"
+                 aria-label="breadcrumb" class="breadcrumb-navigate">
+                <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                    <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                   class="breadcrumb-link">Главная</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Стоимость</li>
+                </ol>
+            </nav>
+        </div>
+
+
+        <div class="row d-flex align-items-center">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                <h1 class="popular-services-title mb-0">
+                    <img src="{% static 'index/img/bookmark.svg' %}" alt="">
+                    Прайс-лист
+                </h1>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2 mt-xl-o mt-lg-0 mt-md-3 mt-sm-3">
+                <div class="input-group justify-content-xl-end justify-content-lg-end justify-content-md-center justify-content-center">
+                    <div class="w-xl-25 w-lg-25 w-md-50 w-sm-100 d-flex price-input">
+                        <span class="input-group-text" id="basic-addon1">
+                        <svg width="40" height="40" viewBox="0 0 268 268" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="134" cy="134" r="134" fill="#AE4792"/>
+                            <ellipse cx="125.012" cy="125.358" rx="55.1783" ry="55.525" fill="white"/>
+                            <path opacity="0.4"
+                                  d="M189.663 197.88C187.52 197.81 185.481 196.928 183.957 195.411L170.89 180.137C168.088 177.575 167.859 173.221 170.376 170.375C171.554 169.183 173.156 168.513 174.827 168.513C176.498 168.513 178.1 169.183 179.278 170.375L195.712 183.525C198.079 185.947 198.809 189.544 197.576 192.707C196.344 195.871 193.378 198.009 190.005 198.167L189.663 197.88Z"
+                                  fill="white"/>
+                        </svg>
+
+                    </span>
+                    <input type="text" class="form-control" placeholder="Поиск" aria-label="Поиск"
+                           id="price-input"
+                           onkeyup="myFunction()"
+                           aria-describedby="basic-addon1">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12 px-xl-5 px-md-2 px-sm-2">
+                <div class="table-responsive">
+                    <table class="table wrapper-shadow table-hover" id="price-table">
+                        {% for c in cat %}
+                        <thead>
+                        <tr>
+                            <th scope="col" colspan="3" class="ps-3 thead-prices">
+                                {{ c.title }}
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for t in serv %}
+                        <tr>
+                            {% if c.pk == t.category_id %}
+                            <th scope="row" class="px-xl-4 px-md-3 px-sm-1">{{ forloop.counter }}</th>
+                            <td>{{ t.service_name }}</td>
+                            <td>{{ t.service_price }}</td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                        {% endfor %}
+                    </table>
+                </div>
+                <script>
+                    function myFunction() {
+                        var input, filter, table, tr, td, i, txtValue;
+                        input = document.getElementById("price-input");
+                        filter = input.value.toUpperCase();
+                        table = document.getElementById("price-table");
+                        tr = table.getElementsByTagName("tr");
+                        clhead = table.getElementsByClassName("thead-prices");
+                        for (i = 0; i < clhead.length; i++) {
+                            if (input.value === "") {
+                                clhead[i].style.display = "";
+                            } else {
+                                clhead[i].style.display = "none";
+                            }
+                        }
+                        for (i = 0; i < tr.length; i++) {
+                            td = tr[i].getElementsByTagName("td")[0];
+                            if (td) {
+                                txtValue = td.textContent || td.innerText;
+                                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                                    tr[i].style.display = "";
+                                } else {
+                                    tr[i].style.display = "none";
+                                }
+                            }
+                        }
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

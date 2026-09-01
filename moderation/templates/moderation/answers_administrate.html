@@ -1,0 +1,66 @@
+{% extends 'index/base.html' %}
+
+
+{% if request.user.is_superuser %}
+    {% load static %}
+    {% block extrastyle %}
+        <script src="{% static 'index/js/validate.js' %}"></script>
+    {% endblock %}
+    {% block content %}
+        <section>
+            <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+                <div class="d-flex mx-auto mt-4">
+                    <nav style="--bs-breadcrumb-divider: '>';"
+                         aria-label="breadcrumb" class="breadcrumb-navigate">
+                        <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                            <li class="breadcrumb-item"><a href="{% url 'admin:index' %}"
+                                                           class="breadcrumb-link">Админ панель</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Ответы на вопросы</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="popular-services-title">
+                            Ответы на вопросы
+                        </h2>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for q in questions %}
+                        <form method="POST" class="my-2 customValid mb-4 border border-secondary p-3 rounded" novalidate>
+                            {% csrf_token %}
+                            <input type="hidden" name="question_pk" value="{{ q.pk }}">
+                            <div class="d-flex flex-column">
+                                <h3 class="mb-3"> {{ q.user_email }}</h3>
+                                <h2>{{ q.question_text }}</h2>
+                            </div>
+                            <div>
+                                <textarea name="answer_text" cols="40" rows="10" class="form-control"
+                                          placeholder="Ответ" aria-label="With textarea" required=""
+                                          id="id_question_text"></textarea>
+                                <div class="invalid-feedback feedback-pos mb-3 mt-2">
+                                    Заполните это поле
+                                </div>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" value="1" name="is_shown"
+                                       id="flexCheckDefault">
+                                <label class="form-check-label" for="flexCheckDefault">
+                                    Показывать на странице ответов на вопросы
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-content-center mt-3">
+                                <button type="submit"
+                                        class="btn set-review-button"
+                                        value="validate">Ответить
+                                </button>
+                            </div>
+                        </form>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endblock %}
+{% endif %}

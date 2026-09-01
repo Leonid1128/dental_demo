@@ -1,0 +1,257 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+    <section style="margin-top: 0;">
+        <div id="myCarousel"
+             class="carousel slide pointer-event mt-xl-4 mt-lg-4 md-md-3 mt-sm-0 d-xl-block d-lg-block d-md-none d-sm-none index-carousel"
+             data-bs-ride="carousel" style="top: 60px">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'index/img/firstslide.svg' %}" class="d-block w-100" alt="...">
+                    <div class="container">
+                        <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                            <div class="row d-flex justify-content-between h-100" style="">
+                                <div class="col-6 d-flex text-start justify-content-center flex-column h-100"
+                                     style="position: relative; top: 30px;">
+                                    <p class="slider_title">Авторская стоматология <br> Dental Demo</p>
+                                    <p class="slider_text">Ежедневно мы воссоздаем красоту ваших улыбок!
+                                        Мы смогли совместить высокие технологии, профессионализм с домашним уютом и
+                                        заботой о ВАС.
+                                        Мы работаем для тех, кто ценит свое здоровье</p>
+                                </div>
+                                <div class="col-6 d-flex align-items-end justify-content-center h-100">
+                                    <img src="{% static 'index/img/firstslidephoto.png' %}" alt=""
+                                         style="top: 41px; left: 25px; max-height: 100%;" class="slider_image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <section>
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-xl-4 mt-lg-3 mt-md-2 mt-sm-2"
+                       style="max-width: unset">
+                        Клиника “DENTAL DEMO” создана в 2000 году
+                        Идейный вдохновитель и создатель клиники. была отличнейшим
+                        стоматологом и весь свой опыт передала.
+                          строго следует традиции: все самое лучшее и качественное должно быть в
+                        клинике.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: unset">
+                        Коллектив продолжает дарить сердечность, понимание и высококачественную работу. Наша клиника
+                        создана для людей, предъявляющих самые высокие требования к качеству, комфорту и сервису. Для
+                        тех, кто ценит свою индивидуальность, красоту и здоровье.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: unset">
+                        Клиника небольшая, но это не мешает создавать полноценные работы.  
+                        постоянно совершенствуется, посещает стоматологические семинары и симпозиумы как в России, так и
+                        за рубежом. В отличие от многих других клиник, где практикуется работа врачей узкого профиля,
+                        таких как эндодонтист, пародонтолог, хирург, имплантолог, ортопед, ортодонт, гнатолог, 
+                         является врачом широкого профиля, она анализирует клиническую картину полости рта и
+                        составляет полный план работы. Таким образом, тем пациентам кому нравиться быть под контролем
+                        одного специалиста, как говорится «в одних руках», милости просим к нам.
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/about_us_photo.png' %}" alt=""
+                             class="right_service_image_no_relative"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0; background-color: #AE4792">
+        <div class="container mb-5">
+            <div class="row py-5">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: 78px; background: transparent">
+                    <img src="{% static 'index/img/orthodonty_pare.png' %}" alt=""
+                         style="top: -30px; max-height: 100%; z-index: 2" class="slider_image img-fluid">
+                    <div style="position: absolute; z-index: 1; bottom: 90px" >
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none" style="width: 30vw; height: auto;"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-5"
+                       style="color: white; max-width: 880px">Наш дружный коллектив стремиться быть в курсе всех новинок
+                        современной науки. Мы не стоим на месте, мы развиваемся, участвуя в многочисленных симпозиумах,
+                        конференциях, семинарах в России и за рубежом. Это позволило нам оснастить клинику самым
+                        современным оборудованием: стоматологические установки немецкой фирмы «SIRONA», KAVO , лазерная
+                        медицинская установка «SIRO LASER» (Германия) и многое другое. </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-2 pt-sm-2">
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-2">
+                        Наши врачи прошли специализацию у ведущих специалистов России, Израиля, Германии и др. имеют
+                        дипломы и сертификаты по разным направлениям стоматологии.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3">
+                        Клиника доктора – это единственная клиника, в которой используют разные методики,
+                        которые максимально безопасны для вас (анализ Славичека, Коиса...), использование которых стало
+                        гарантией отличного результата для здоровья Ваших зубов.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3">
+                        Специалисты клиники предложат Вам современные методы выявления воспалительных процессов, которые
+                        могли появиться у Вас в челюстно-лицевой области и находится в ранней стадии своего развития.
+                        Благодаря уникальным методам успешно проводится лечение пародонтита и устранение его
+                        последствий, проявляющихся разрушением десен и костной ткани.
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center flex-column">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/therapy_icon_img.png' %}" alt=""
+                             class="right_service_image">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0; background-color: #AE4792">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: 30px; background: transparent">
+                    <img src="{% static 'index/img/slide_3.png' %}" alt=""
+                         style="top: -30px; max-height: 100%; z-index: 2" class="slider_image img-fluid">
+                    <div style="position: absolute; z-index: 1; bottom: 150px">
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none" style="width: 30vw; height: auto;"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-2"
+                       style="color: white; max-width: 880px">Огромное внимание мы уделяем профилактике и лечению
+                        заболеваний, связанных с кариесом. Для этого используются самые совершенные материалы и методы,
+                        позволяющие обеспечивать долгосрочный положительный прогноз не только при лечении кариеса, но и
+                        каналов корня, реставрации зуба, исключая необходимость повторного лечения на протяжении многих
+                        лет.
+                    </p>
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-2"
+                       style="color: white; max-width: 880px">
+                        Задачи ортодонтии актуальны в любом возрасте. В нашей клинике они решаются не только путем
+                        применения уже привычных вестибулярных брекетов, но и эдайнеры, которые позволяют исключить
+                        косметический и иной дискомфорт, возникающий при лечении.
+                    </p>
+                    <p class="service_description text-center text-xl-start text-lg-start text-md-center text-sm-center mt-2 mb-2"
+                       style="color: white; max-width: 880px">
+                        Современные принципы протезирования зубов, применяемые в нашей клинике, не допускают
+                        изготовление конструкций, способных иметь разрушительные последствия для здоровых зубов и
+                        костной ткани.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-1"
+                       style="max-width: unset">
+                        В центре внимания нашей эстетической стоматологии – красивая улыбка. Это - не только белые и
+                        ровные зубы, которые обретает пациент благодаря применению современных материалов и методов. В
+                        центре внимания врача, занимающегося эстетической стоматологией - проектирование дизайна улыбки,
+                        который немыслим без гармонии десен, губ, лица, пола, возраста. Именно поэтому наши виниры
+                        выглядят так естественно.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-3"
+                       style="max-width: unset">
+                        Прием пациентов осуществляется по предварительной записи, поэтому Вы можете прийти в назначенное
+                        время, и этот визит будет только Вашим! Если Вы пришли немного раньше, ожидая приема врача, вы
+                        можете расположиться на удобном диване и выпить чашечку кофе или чая. Мы рады нашим пациентам и
+                        разработали удобные системы лояльности и коммуникации, благодаря которой пациенты получают
+                        бонусы и могут участвовать в акциях.
+
+                    </p>
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                            <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                                <h3 class="align-self-center" style="font-weight: 500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                    Запишитесь на прием
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                </h3>
+
+
+                                <div class="modal-body text-center">
+                                    <p class="modal-phone">+7 (000) 000-00-00</p>
+                                    <p class="modal-phone">+7 (000) 000-00-01</p>
+                                    
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#25d366"
+                                             class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="font-size: 16px"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Записаться
+                    </button>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/about_us_last.png' %}" alt=""
+                             class="right_service_image_no_relative"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 0; background-color: #AE4792">
+        <div class="container">
+            <div class="row d-flex justify-content-center align-items-center">
+                <div class="col-12 d-flex flex-column justify-content-center align-items-center py-2 py-xl-5 py-lg-4 py-md-3 py-sm-2">
+
+                    <p class="service_description text-center mt-3" style="color: white; font-size: clamp(20px, 2vw, 28px);">Добро
+                        пожаловать в стоматологическую клинику «DENTAL DEMO»!
+                        Уважаемые пациенты и гости нашей клиники!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

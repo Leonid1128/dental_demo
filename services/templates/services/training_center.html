@@ -1,0 +1,176 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+    <section style="margin-top: 84px; margin-bottom: 30px; background-color: #AE4792">
+        <div class="container service-first-slide-container mt-4 pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2" style="height: 653px">
+            <div class="d-flex mx-auto">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb mt-4 px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper bg-white">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item active"
+                            aria-current="page">{{ title }}
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-5">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="color: white; font-size: calc(3.5vw + 10px)">Учебный<br> центр</h1>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button service_button_animate mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="background:transparent; color: white; font-size: 16px; border: 1px solid white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Отправить заявку
+                    </button>
+
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                            <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                                <h3 class="align-self-center" style="font-weight: 500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                    Запишитесь на прием
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                </h3>
+
+
+                                <div class="modal-body text-center">
+                                    <p class="modal-phone">+7 (000) 000-00-00</p>
+                                    <p class="modal-phone">+7 (000) 000-00-01</p>
+                                    
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#25d366"
+                                             class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: -92px; background: transparent">
+                    <img src="{% static 'index/img/firstslidephoto.png' %}" alt=""
+                         style="top: 18px; left: -50px; max-height: 90%; z-index: 2" class="slider_image">
+                    <div style="position: absolute; z-index: 1; bottom: 100px">
+                        <svg width="550" height="550" viewBox="0 0 617 617" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center pt-4">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="font-size: clamp(17px, 1.5vw ,35px);">{{ newest.title }}</h1>
+                    <div>
+                        {{ newest.description|safe }}
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center flex-column">
+                    <div class="service_image mt-4">
+                        <img src="{{ newest.photo.url }}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if events %}
+        <section style="margin-top: 0;">
+            <div class="container mb-5">
+                <div class="row">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="font-size: calc(1.7vw + 10px);">Прошедшие мероприятия: </h1>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    {% for event in events %}
+
+        <section style="margin-top: 0;">
+            <div class="container mb-5">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center pt-4">
+                        <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                            style="font-size: clamp(17px, 1.5vw ,35px);">{{ event.title }}</h1>
+                        <div>
+                            {{ event.description|safe }}
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center flex-column">
+                        <div class="service_image mt-4">
+                            <img src="{{ event.photo.url }}" alt=""
+                                 class="right_service_image_no_relative">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endfor %}
+
+
+    <section class="section_services_cart py-xl-5 py-lg-4 py-md-3 py-sm-2"
+             style="background-image: url({% static 'index/img/cart_from_services.png' %}); margin-top: 100px;">
+        <div class="container service_map_container ps-xl-5 ps-lg-5 ps-md-0 ps-sm-0 d-flex justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center my-xl-5 my-lg-4 my-md-3 my-sm-2">
+            <div class="contacts-cart p-3 ms-xl-5 ms-lg-5 ms-md-0 ms-sm-0 d-flex flex-column justify-content-start align-items-start p-5"
+                 style="background-color: white; height: auto; width: fit-content;">
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                    <img src="{% static 'index/img/phone.svg' %}" alt="" class="me-2">
+                    Телефон
+                </h2>
+                <p class="contacts-cart-content">
+                    +7 (000) 000-00-00
+                    <br>
+                    +7 (000) 000-00-01
+                </p>
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center mt-4">
+                    <img src="{% static 'index/img/time_circle.svg' %}" alt="" class="me-2">
+                    График работы
+                </h2>
+                <p class="contacts-cart-content">
+                    Пн-Пт: с 09:00 до 18:00
+                </p>
+                <button type="button"
+                        class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                        style="font-size: 16px"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal1">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </section>
+{% endblock %}

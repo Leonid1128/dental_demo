@@ -1,0 +1,43 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex justify-content-between mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Специалисты</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h2 class="popular-services-title">
+                        <img src="{% static 'index/img/folder.svg' %}" alt="">
+                        Наши специалисты
+                    </h2>
+                </div>
+            </div>
+            <div class="row">
+                {% for s in specialists %}
+                    <div class="col-xl-3 col-md-6 col-sm-12 d-flex flex-row justify-content-center align-items-center">
+                        <a href="{{ s.get_absolute_url }}" class="index-specialist-cart">
+                            <div class="d-flex flex-column align-items-center">
+                                <img src="{{ s.photo.url }}"
+                                     class="img-fluid index-specialist-image" style="" alt="...">
+                                <p class="text-start w-100 index-specialist-name">
+                                    <strong> {{ s.last_name }} {{ s.first_name }} {{ s.patronymic }}</strong>
+                                </p>
+                                <p class="text-start w-100 index-specialist-specialization">{{ s.specialization }}</p>
+
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

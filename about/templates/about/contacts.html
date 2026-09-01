@@ -1,0 +1,132 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Контакты</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/bookmark.svg' %}" alt="">
+                        Контакты
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-3 col-md-12 col-sm-12 px-xl-3 px-lg-3 px-md-2 px-sm-2 mb-4">
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/phone.svg' %}" alt="" class="me-2">
+                            Телефон
+                        </h2>
+                        <p class="contacts-cart-content">
+                            +7 (000) 000-00-00
+                            <br>
+                            +7 (000) 000-00-01
+                        </p>
+                    </div>
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/time_circle.svg' %}" alt="" class="me-2">
+                            График работы
+                        </h2>
+                        <p class="contacts-cart-content">
+                            Пн-Пт: с 09:00 до 18:00
+                        </p>
+                        <p class="contacts-cart-content-little">
+                            Приём по предварительной записи
+                        </p>
+                    </div>
+                    <script>
+                        function scrollToMap() {
+                            document.querySelector('#ymap').scrollIntoView(true)
+                        }
+                    </script>
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/home.svg' %}" alt="" class="me-2">
+                            Основной офис
+                        </h2>
+                        <p class="contacts-cart-content">
+                            г. Демоград
+                            <br>
+                            ул. Демонстрационная, 1
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-12 col-sm-12 px-xl-3 px-lg-3 px-md-2 px-sm-2 mb-4">
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center"
+                         onclick="scrollToMap()" id="contacts-map-link">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/location.svg' %}" alt="" class="me-2">
+                            Карта
+                        </h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                             class="bi bi-arrow-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                  d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                        </svg>
+
+                    </div>
+
+
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/home.svg' %}" alt="" class="me-2">
+                            Филиал
+                        </h2>
+                     
+                    </div>
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            Соц. сети
+                        </h2>
+                        <img src="{% static 'index/img/big_VK.svg' %}" alt="" class="me-2 align-self-center">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-12 col-sm-12 px-3 py-4 d-flex flex-column justify-content-center align-items-center contacts-head-physician-cart ">
+                    <h2 class="popular-services-title mt-4">
+                        <img src="{% static 'index/img/folder.svg' %}" alt="">
+                        Приём у руководителя
+                    </h2>
+                    <img src="{% static 'index/img/priem.png' %}"
+                         alt="Фото руководителя" class="img-fluid" style="margin-bottom: 40px;">
+                    <h2 class="contacts-name">
+                        <p class="contacts-cart-content">
+                            Директор
+                        </p>
+                    </h2>
+                    <p class="contacts-cart-content">
+                        Прием по предварительной записи
+                        <br>
+                        Пн-Пт: c 09:00 до 14:00
+                    </p>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-center align-items-center">
+                <div class="col-xl-6 col-md-12 col-sm-12 d-flex justify-content-center align-items-center mt-xl-0 mt-lg-4 mt-md-4 mt-sm-4 px-3"
+                     id="ymap">
+                    
+                </div>
+                <div class="col-xl-6 col-md-12 col-sm-12 align-self-start mt-4 mt-xl-5 px-0">
+                    <div class="contacts-cart p-3 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                            <img src="{% static 'index/img/our_specialists.svg' %}" alt="" class="me-2">
+                            Партнёры
+                        </h2>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

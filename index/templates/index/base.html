@@ -1,0 +1,159 @@
+<!doctype html>
+{% load static %}
+<html lang="ru">
+<head>
+    <link rel="shortcut icon" href="{% static 'index/img/thumbnail.png' %}" type="image/x-icon"/>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <script src="{% static 'index/js/jquery.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+            crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{% static 'index/css/baguetteBox.css' %}"/>
+    <script src="{% static 'index/js/baguetteBox.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'index/css/main.css' %}">
+    <meta property="og:title" content="{{ title }}"/>
+    <meta property="og:description" content="{{ description }}"/>
+    <title> {{ title }} </title>
+    <meta name="description" content="{{ description }}">
+    {% block extrastyle %}
+    {% endblock %}
+    {% block og-meta %}
+    {% endblock %}
+</head>
+<body>
+<div class="w-100 bg-white fixed-top">
+    <div class="container  bg-white">
+        <nav class="navbar navbar-expand-xl navbar-light ">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'index:index' %}"><img src="{% static 'index/img/thumbnail.png' %}"
+                                                                            alt="Dental Demo"
+                                                                            class="lika_logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 justify-content-center mx-auto">
+                        <li class="nav-item navigate_link serviceDrop">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="servicesDropdown" data-bs-toggle="dropdown"
+                               aria-expanded="false" aria-disabled="true">Услуги</a>
+                            <ul class="dropdown-menu fade-up border-0 w-100" aria-labelledby="servicesDropdown" id="service_hide"
+                                style="background: transparent; width: 900px!important;">
+                                <li class="d-flex justify-content-center">
+                                    <div class="servicesDropdownWrapper d-flex"
+                                         style="background: url({% static 'index/img/base_services_background.png' %});
+                                                 background-repeat: no-repeat;
+                                                 background-position: right;
+                                                 background-color: #FFFFFF;
+                                                 ">
+                                        <div class="d-flex flex-column pe-4">
+                                            <a href="{% url 'services:orthodontics' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Ортодонтия</p>
+                                                <p class="servicesLinkDescription">Выравнивание зубов и <br> исправление
+                                                    прикуса
+                                                </p>
+                                            </a>
+                                            <a href="{% url 'services:therapy' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Терапия</p>
+                                                <p class="servicesLinkDescription">Лечение зубов и <br> эстетические
+                                                    реставрации
+                                                </p>
+                                            </a>
+                                            <a href="{% url 'services:surgery' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Хирургия</p>
+                                                <p class="servicesLinkDescription">Удаление зубов,<br> пластика.
+                                                    Имплантация
+                                                </p>
+                                            </a>
+                                        </div>
+                                        <div class="d-flex flex-column ps-4">
+                                            <a href="{% url 'services:orthopedics' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Ортопедия</p>
+                                                <p class="servicesLinkDescription">Протезирование и коронки.<br> Виниры
+                                                    и
+                                                    люминиры</p>
+                                            </a>
+                                            <a href="{% url 'services:prevention' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Профилактика</p>
+                                                <p class="servicesLinkDescription">Профессиональная гигиена.<br> Уход и
+                                                    отбеливание зубов</p>
+                                            </a>
+                                            <a href="{% url 'services:training' %}" class="servicesLinkWrapper">
+                                                <p  class="servicesLink">Учебный центр</p>
+                                                <p class="servicesLinkDescription">Обучение профилактической<br>
+                                                    гигиене.
+                                                </p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <ul class="dropdown-menu fade-up" aria-labelledby="servicesDropdown" id="service_show">
+                                <li><a class="dropdown-item" href="{% url 'services:orthodontics' %}">Ортодонтия</a></li>
+                                <li><a class="dropdown-item" href="{% url 'services:therapy' %}">Терапия</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'services:surgery' %}">Хирургия</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'services:orthopedics' %}">Ортопедия</a></li>
+                                <li><a class="dropdown-item" href="{% url 'services:prevention' %}">Профилактика</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'services:training' %}">Учебный центр</a>
+                                </li>
+                            </ul>
+
+                        </li>
+                        <li class="nav-item navigate_link">
+                            <a class="nav-link" href="{% url 'price:price' %}">Стоимость</a>
+                        </li>
+                        <li class="nav-item navigate_link">
+                            <a class="nav-link" href="{% url 'specialists:specialist_list' %}">Специалисты</a>
+                        </li>
+                        <li class="nav-item navigate_link dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="forPatientsDropdown" data-bs-toggle="dropdown"
+                               aria-expanded="false" aria-disabled="true">Пациентам</a>
+                            <ul class="dropdown-menu fade-up" aria-labelledby="forPatientsDropdown">
+                                <li><a class="dropdown-item" href="{% url 'for_patients:questions_and_answers' %}">Вопросы
+                                    и
+                                    ответы</a></li>
+                                <li><a class="dropdown-item" href="{% url 'for_patients:work_examples' %}">Примеры
+                                    работ</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'about:our_documents' %}">Лицензия</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item navigate_link dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="aboutDropdown" role="button" data-bs-toggle="dropdown"
+                               aria-expanded="false" aria-disabled="true">О клинике</a>
+                            <ul class="dropdown-menu fade-up" aria-labelledby="aboutDropdown">
+                                <li><a class="dropdown-item" href="{% url 'about:contacts' %}">Общая информация</a></li>
+
+                                <li><a class="dropdown-item" href="{% url 'about:about_us' %}">О компании</a></li>
+                                <li><a class="dropdown-item" href="{% url 'reviews:reviews' %}">Отзывы</a></li>
+                                <li><a class="dropdown-item" href="{% url 'about:gallery_list' %}">Фотогалерея</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'about:videogallery' %}">Видеогалерея</a></li>
+                                <li><a class="dropdown-item" href="{% url 'about:vacancies' %}">Вакансии</a></li>
+                                <li><a class="dropdown-item" href="{% url 'about:for_partners' %}">Партнёрам</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="phone-number d-flex justify-content-center">+7 (000) 000-00-00</p>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+{% block content %}
+{% endblock %}
+</body>
+</html>

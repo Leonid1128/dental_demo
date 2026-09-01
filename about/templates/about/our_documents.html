@@ -1,0 +1,56 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Лицензия и документы</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/work.svg' %}" alt="">
+                        Наши сертификаты
+                    </h1>
+                </div>
+            </div>
+
+            <script>
+                window.addEventListener('load', function () {
+                    baguetteBox.run('.our_documents');
+                });
+            </script>
+            <div class="row d-flex justify-content-start our_documents">
+                {% for d in documents %}
+                    <div class="col-xl-3 col-md-6 col-sm-12 d-flex justify-content-center">
+                        <a href="{{ d.image.url }}">
+                            <img src="{{ d.image.url }}" class="img-fluid mx-auto p-2">
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-3 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/work.svg' %}" alt="">
+                        Наши документы
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                {% for doc in docs %}
+                    <div class="col-12 my-xl-3 my-lg-2 my-mb-2 my-sm-2">
+                        <a href="{{ doc.file.url }}" class="about_us_file_link d-flex align-items-center"><img src="{% static 'index/img/doc.svg' %}" alt="" class="me-2">{{ doc.filename }}</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

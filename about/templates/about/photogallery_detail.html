@@ -1,0 +1,43 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item"><a href="{% url 'about:gallery_list' %}" class="breadcrumb-link">Галереи</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ gallery.title|capfirst }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/gallery.svg' %}" alt="">
+                        {{ gallery.title }}
+                    </h1>
+                </div>
+            </div>
+            <script>
+                window.addEventListener('load', function () {
+                    baguetteBox.run('.gallery-detail');
+                });
+            </script>
+            <div class="row d-flex justify-content-start gallery-detail">
+                {% for i in gallery.gallery_photos.all %}
+                    <div class="col-xl-3 col-md-6 col-sm-12 ">
+                        <a href="{{ i.image.url }}">
+                            <img src="{{ i.image.url }}" class="img-fluid mx-auto p-2">
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

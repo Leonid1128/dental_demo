@@ -1,0 +1,602 @@
+{% extends 'index/base.html' %}
+{% load static %}
+
+{% block content %}
+    {% block extrastyle %}
+        <link rel="stylesheet" href="{% static 'index/css/beerSlider.css' %}">
+    {% endblock %}
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+    <section style="margin-top: 84px; margin-bottom: 30px; background-color: #AE4792">
+        <div class="container service-first-slide-container mt-4 pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb mt-4 px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper bg-white">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a>
+                        </li>
+                        <li class="breadcrumb-item active"
+                            aria-current="page">{{ title }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-5">
+                    <h1 class="service_title mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center"
+                        style="color: white">Профилактика. <br> Уход и лечение</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="color: white">
+                        Все специалисты следуют традиции высокого класса стоматологических
+                        услуг и в каждом случае мы стремимся получить максимальный результат Вашего лечения, используя в
+                        работе только проверенные инновационные техники и методики лечения!
+                    </p>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button service_button_animate mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                            style="background:transparent; color: white; font-size: 16px; border: 1px solid white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Отправить заявку
+                    </button>
+
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                            <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                                <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                                <h3 class="align-self-center" style="font-weight: 500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                    Запишитесь на прием
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                         class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                                    </svg>
+                                </h3>
+
+
+                                <div class="modal-body text-center">
+                                    <p class="modal-phone">+7 (000) 000-00-00</p>
+                                    <p class="modal-phone">+7 (000) 000-00-01</p>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#25d366" class="bi bi-whatsapp" viewBox="0 0 16 16">
+  <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+</svg></a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-xl-flex d-lg-flex d-md-none d-sm-none service-circle-background justify-content-center"
+                     style="position: relative; top: -92px; background: transparent">
+                    <img src="{% static 'index/img/prevention_first_slide.png' %}" alt=""
+                         style="top: 105px; left: 35px; z-index: 2" class="slider_image">
+                    <div style="position: absolute; z-index: 1; bottom: -35px">
+                        <svg width="617" height="617" viewBox="0 0 617 617" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.2" cx="308.5" cy="308.5" r="308.5" fill="white"></circle>
+                        </svg>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-5 mt-5">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column justify-content-center">
+                    <h1 class="service_title mt-xl-0 mt-lg-0 mt-md-3 mt-sm-2 text-xl-start text-lg-start text-md-center text-sm-center">
+                        Профессиональная гигиена</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        Перед любой процедурой стоматологической необходимо провести процедуру профессиональной чистки
+                        зубов. Она состоит из нескольких этапов:<br>
+                        - фотодокументирование<br>
+                        - диагностическое измерение (если позволяет исходная ситуация)<br>
+                        - очистка поверхности зубов аппаратом АИР-ФЛОУ, в нашей клинике мы используем порошки фирмы<br>
+                        KaVo(Германия)<br>
+                        - кюретаж ручными инструментами (кюреты грейси, скейлеры)<br>
+                        - УЗО по показаниям<br>
+                        - полировка зубов<br>
+                        - апликация реминерализирующими препаратами.<br>
+                        - обязательное инструктирование по домашнему уходу, данная часть может быть перенесена на
+                        отдельный прием.
+
+
+                    </p>
+                    <h1 class="service_title mt-xl-0 mt-lg-0 mt-md-3 mt-sm-2 mt-2 text-xl-start text-lg-start text-md-center text-sm-center">
+                        Отбеливание</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4">
+                        Отбеливание - это химико-биологическая реакция. Под воздействием геля внутри слоев эмали и
+                        дентина молекулы кислорода связываются с пигментами и разрушают их. В результате ткани зуба
+                        осветляются. При такой процедуре происходит истинное изменение цвета, не поверхностное.
+                    </p>
+                    <button type="button"
+                            class="btn specialist-sign-up-button service_button mt-5 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center purple_border_button"
+                            style="background: white; font-size: 16px"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal1">
+                        Отправить заявку
+                    </button>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/prevention_otbelivanie.png' %}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 90px;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row">
+                <h1 class="service_title text-center mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2 pb-3">Частые вопросы:</h1>
+                <div class="accordion" id="accordionPrevention">
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                                    style="border-radius: 58px">
+                                - Навсегда ли сохранится эффект?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show prevention-accordion-text"
+                             aria-labelledby="headingOne"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Нет. Возврат может произойти на пару тонов из-за приема пищи. Это засчет накопления
+                                пигментации на поверхности эмали. Зависит от индивидуальных особенностей зубов, уровня
+                                гигиены полости рта, принимаемой пищи. Однако цвет никогда не станет таким, какой был до
+                                первого отбеливания.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                - Скажите точно на сколько тонов осветлятся зубы?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Предсказать невозможно, процесс особо индивидуальный и биологически обусловлен.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                - Можно ли будет сразу поставить пломбу или коронку <br> после отбеливания зубов?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Нет. По истечении 14 дней после завершения отбеливания, определяем цвет, проводим
+                                реставрации зубов.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                - Прошло 1.5 года после отбеливания зубов, немного <br> пожелтели. Что делать?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Самый простой способ- это пройти процедуру АИР-ФЛОУ, удаление поверхностного
+                                загрязнения. Для усиления эффекта провести процедуру домашнего отбеливания. Пару дней
+                                или пару недель, тем более, что после первого этапа должны сохранится каппы.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                - Могу ли использовать длительное время пасты для отбеливания?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                Не рекомендуем, так как может появится чувствительность зубов, которая тяжело
+                                устраняется.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item prevention-accordion">
+                        <h2 class="accordion-header prevention-accordion-header" id="headingSix">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                - Почему во время и после отбеливания могут возникать неприятные ощущения в зубах в виде
+                                «прострелов»?
+                            </button>
+                        </h2>
+                        <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix"
+                             data-bs-parent="#accordionPrevention">
+                            <div class="accordion-body">
+                                <p class="mt-2">Чтобы ответить на этот вопрос, нужно представлять сам механизм
+                                    отбеливания. Говоря простыми словами, из геля под действием света выделяется
+                                    кислород, который проникает вглубь эмали и «растворяет» пигмент, окрашивающий зуб.
+                                    Затем пигмент вымывается молекулами воды. Больше никакие структуры эмали в процессе
+                                    отбеливания не участвуют, а значит, не нарушается минеральный состав эмали. Это
+                                    отбеливание не вредит зубам!</p>
+                                <p class="mt-2">Появление в структуре эмали «пустот» после вымывания пигмента,
+                                    стимулирует приток жидкости, это явление и приводит к болевым ощущениям. Иными
+                                    словами, когда пациент чувствует дискомфорт в одном или нескольких зубах, это
+                                    говорит о том, что пигмент растворился и зуб отбелён!</p>
+                                <p class="mt-2">Производители системы отбеливания Zoom предложили решение проблемы
+                                    «пустот» и добавили в гель ещё один компонент — фосфат кальция, который питает зуб и
+                                    предотвращает болевые ощущения.</p>
+                                <p class="mt-2">
+                                    Стабилизация цвета зубов происходит примерно через 10-14 дней после процедуры. К
+                                    этому времени, а обычно уже на вторые сутки после процедуры, полностью исчезает
+                                    дискомфорт, если он вообще был.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .prevention-accordion {
+                margin-bottom: 20px;
+                border: 1px solid #7D7D7D;
+                border-radius: 58px;
+                padding: 15px;
+            }
+
+            .accordion-body, .accordion-button {
+                color: #100F0F;
+                font-size: calc(0.8vw + 12px);
+                font-style: normal;
+                font-weight: 300;
+                line-height: 104.9%;
+            }
+
+            .accordion-item:first-of-type, .accordion-item:last-of-type, .accordion-button {
+                border-top-left-radius: 58px;
+                border-top-right-radius: 58px;
+                border-bottom-left-radius: 58px;
+                border-bottom-right-radius: 58px;
+            }
+
+            .accordion-button:not(.collapsed) {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+            .accordion-button:focus {
+                border-color: transparent;
+                box-shadow: none;
+            }
+
+            .accordion-item:not(:first-of-type) {
+                border-top: 1px solid #7D7D7D;
+            }
+
+            .prevention-accordion-header {
+                border-radius: 58px;
+            }
+
+            .prevention-accordion-text {
+                border-radius: 58px;
+            }
+        </style>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2 mt-xl-5 mt-lg-3 mt-md-2 mt-sm-2 prevention-warnings-wrapper" style="border-radius: 19px">
+            <div class="row">
+                <div class="col-12 d-flex flex-column justify-content-center align-items-center text-center p-3 my-xl-5 my-lg-4 my-md-3 my-sm-2">
+                    <p class="service_description text-white prevention-warnings"
+                       style="font-size: calc(1.2vw + 10px);"><strong>Нам важно</strong> научить вас ухаживать
+                        эффективно за зубами каждый день!</p>
+                    <p class="service_description text-white prevention-warnings mt-3"
+                       style="font-size: calc(1.2vw + 10px);">
+                        При определенных условиях обьем манипуляций может подбираться индивидуально и зависеть от
+                        клинической картины в полости рта пациента и возраста.</p>
+                    <p class="service_description text-white prevention-warnings mt-3"
+                       style="font-size: calc(1.2vw + 10px);">Мы эффективно работаем с "АКАДЕМИЕЙ КРАСИВЫХ УЛЫБОК", где
+                        проводятся обучающие программы для детей и взрослых, беременных и людей хрустального
+                        возраста.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row d-flex flex-xl-row flex-lg-row flex-md-column-reverse flex-sm-column-reverse reverse-service-col pt-xl-5 pt-lg-4 pt-md-3 pt-sm-2">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 d-flex justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center align-items-center therapy_left_pic_wrapper">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/prevention_boost.png' %}" alt=""
+                             class="right_service_image_no_relative">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 ps-xl-5 ps-lg-4 ps-md-0 ps-sm-0 justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-4 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center">
+                        ️ОТБЕЛИВАНИЕ BOOST</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                    >
+                        Домашнее отбеливание зубов на основе 20% перекиси карбамида. Вязкая консистенция геля
+                        обеспечивают плотную фиксацию индивидуальных капп. В составе геля имеется фторид натрия и нитрат
+                        калия, благодаря которым снижается чувствительность эмали, и предотвращается появление кариеса.
+                        Время ношения каппы Opalescence PF 20% составляет 2-4 часов в день, что является ночным
+                        отбеливанием. Продолжительность от 14 дней до 2 месяцев ,в зависимости от концентрации геля и
+                        желаемого эффекта
+                    </p>
+
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="service-between-line">
+        <div style="position: relative;
+    left: 25vw;
+    bottom: 101px;">
+            <svg width="753" height="207" viewBox="0 0 753 207" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M752.501 0C752.501 101 453.901 106.5 375.501 106.5C277.501 106.5 -3.49891 88.5 1.00068 206.5"
+                      stroke="black" stroke-dasharray="10 10"></path>
+            </svg>
+        </div>
+
+    </div>
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-4 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                        style="width: 60%">
+                        ️Opalescence<br>BOOST</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4 ps-4"
+                       style="max-width: unset">
+                        Мощный на основе 40% перекиси водорода с содержанием фторид натрия и нитрат калия, гель для
+                        отбеливания. Для применения только в стоматологическом кабинете, квалифицированным врачом
+                        стоматологом. Содержит нитрат калия и фторид натрия, что создает меньшую чувствительность эмали
+                        и является хорошей профилактикой кариеса. Основа - 40% раствор перекиси водорода.
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image mt-4">
+                        <img src="{% static 'index/img/prevention_zoom4.png' %}" alt=""
+                             class="right_service_image_no_relative"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="service-between-line">
+        <div style="position: relative;
+    left: 25vw;
+    bottom: 143px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="691" height="234" viewBox="0 0 791 234" fill="none">
+                <path d="M0.999832 0.49989C1.00052 43.0004 144.742 158.609 367 169C559.499 178 789.999 162 789.999 234"
+                      stroke="black" stroke-dasharray="10 10"></path>
+            </svg>
+        </div>
+
+    </div>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row d-flex flex-xl-row flex-lg-row flex-md-column-reverse flex-sm-column-reverse reverse-service-col pt-xl-5 pt-lg-4 pt-md-3 pt-sm-2">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image">
+                        <div id="slider" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/prevention_whitening_after.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/prevention_whitening_before.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-between-line">
+        <div style="position: relative;
+    left: 3vw;
+    bottom: -370px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="642" height="268" viewBox="0 0 642 268" fill="none">
+                <path d="M641.084 0.451207C637.398 39.0552 601.94 136.293 397.001 165C219.502 189.863 6.74353 202.101 0.501512 267.499"
+                      stroke="black" stroke-dasharray="10 10"></path>
+            </svg>
+        </div>
+
+    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-xl-4 pt-lg-3 pt-md-3 pt-sm-2 pt-2 justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-4  align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center">
+                        Отбеливание зубов ZOOM4
+                    </h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4 ps-2"
+                       style="max-width: unset">
+                        Технология отбеливания зубов Philips ZOOM! — это четвертое поколение самой популярной во всем
+                        мире методики, разработанной компанией Discus Dental / Philips. Она включает в себя лампу,
+                        запатентованный гель Philips ZOOM! Chairside и специальное средство для снижения
+                        чувствительности зубов Relief ACP. Под воздействием специальной LED лампы гель активизируется и
+                        выделяет молекулы свободного кислорода, которые проникают в глубокие слои зуба и делают
+                        пигментные потемнения прозрачными. Это кабинетное отбеливание. Засчет специальной лампы,
+                        чувствительность после отбеливания минимальная.
+                    </p>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center ps-2"
+                       style="max-width: unset">
+                        Технология настолько эффективна, что в Philips Zoom! Концентрация перекиси водорода уменьшена
+                        всего до 25%, а само отбеливание стало эффективнее без ранее используемого ультрафиолетового
+                        излучения — доказанное осветление на несколько тонов. Чтобы полученный результат радовал вас как
+                        можно дольше, производитель разработал специальные наборы для обязательного после проведенного в
+                        клинике домашнего использования, поддерживающие белизну зубов. / Philips. Она включает в себя
+                        лампу, запатентованный гель Philips ZOOM! Chairside и специальное средство для снижения
+                        чувствительности зубов Relief ACP. Под воздействием специальной LED лампы гель активизируется и
+                        выделяет молекулы свободного кислорода, которые проникают в глубокие слои зуба и делают
+                        пигментные потемнения прозрачными. Это кабинетное отбеливание. Засчет специальной лампы,
+                        чувствительность после отбеливания минимальная.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex flex-column pt-4 justify-content-center">
+                    <h1 class="service_bordered_title mt-xl-4 mt-4 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center pe-xl-5 pe-lg-4 pe-md-0 pe-sm-0"
+                    >
+                        ️Эндодонтическое<br>отбеливание зуба</h1>
+                    <p class="service_description text-xl-start text-lg-start text-md-center text-sm-center mt-4"
+                       style="max-width: unset">
+                        Показано тогда, когда цвет зуба изменен после эндодотического лечения (темно коричневый,
+                        оранжевый и тд), либо после травмы зуба ( серый). Осуществляется путем внесения специального
+                        геля внутрь полости зуба, после проведения качественного лечения корневого канала. Гель
+                        оставляется не несколько дней. Таких процедур может быть несколько. Важно помнить , что вначале
+                        отбеливание зуба. Ждем 14 дней для нормализации цвета и далее композитная реставрация или
+                        коронка.
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 pt-4 d-flex justify-content-center align-items-center">
+                    <div class="service_image">
+                        <div id="slider1" class="beer-slider mx-auto orthodontics_slider" style="border-radius: 38px">
+                            <img src="{% static 'index/img/prevention_endowhitening_after.png' %}" alt="">
+                            <div class="beer-reveal">
+                                <img src="{% static 'index/img/prevention_endowhitening_before.png' %}" alt=""
+                                     style="height: inherit;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 0;">
+        <div class="container mb-xl-5 mb-lg-4 mb-md-3 mb-sm-2 mb-2">
+            <div class="d-flex flex-column justify-content-center align-items-center">
+                <h1 class="service_bordered_title mt-xl-4 mt-4 px-4 mb-3"
+                >Пародонтологическое лечение</h1>
+                <p class="service_description text-center mt-xl-4 mt-lg-3 mt-md-3 mt-sm-3"
+                   style="max-width: unset">
+                    Пародонтологическое лечение – это специализированное медицинское вмешательство, направленное на
+                    диагностику, лечение заболеваний пародонта - тканей, окружающих зубы.
+
+                </p>
+                <p class="service_description text-center mt-xl-3 mt-lg-3 mt-md-2 mt-sm-1"
+                   style="max-width: unset">
+                    Заболевания пародонта могут включать в себя такие проблемы, как гингивит (воспаление десен),
+                    пародонтит (воспаление пародонта),галитоз (зловонный, тухлый запах изо рта) Если эти заболевания не
+                    лечатся своевременно, они могут привести к потере зубов.
+
+                </p>
+                <p class="service_description text-center mt-xl-3 mt-lg-3 mt-md-2 mt-sm-1"
+                   style="max-width: unset">
+                    В более серьезных случаях, когда воспаление или инфекция продолжается, пародонтолог может
+                    рекомендовать процедуры, такие как кюретаж. Кюретаж - это удаление бактериальных отложений и тканей
+                    из зубодесневых карманов, чтобы снизить воспаление и стимулировать заживление.
+
+
+                </p>
+                <p class="service_description text-center mt-xl-3 mt-lg-3 mt-md-2 mt-sm-1"
+                   style="max-width: unset">
+
+                    Пародонтологическое лечение может требовать пациенту активного и длительного участия в поддержании
+                    своей полости рта в чистом и здоровом состоянии. Тщательная ежедневная гигиена полости рта,
+                    регулярные посещения пародонтолога и соблюдение рекомендаций по уходу – все это необходимо для
+                    успешного лечения и поддержания здоровья пародонта на долгие годы.
+                    Плотная работа с нутрициологом дает отличный результат и длительную ремиссию.
+
+                </p>
+                <p class="service_description text-center mt-xl-3 mt-lg-3 mt-md-2 mt-sm-1"
+                   style="max-width: unset">
+                    Необходимо понимать, что пародонтологическое лечение не только улучшает здоровье полости рта, но и
+                    может иметь положительное влияние на общее состояние организма. Исследования показывают связь между
+                    заболеваниями пародонта и риском развития сердечно-сосудистых заболеваний, диабета, преждевременных
+                    родов у беременных женщин и других серьезных состояний.
+
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section style="margin-top: 100px; background-color: #AE4792">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-12 d-flex flex-column justify-content-center align-center p-4 mt-xl-5 mt-lg-4 mt-md-3 mt-sm-2">
+                    <h1 class="service_title text-center" style="color: white;">Первые признаки заболевания
+                        пародонта:</h1>
+                    <p class="text-center text-xl-center text-lg-center text-md-center text-sm-center mt-2 align-self-center mb-5"
+                       style="color: white; line-height: 150%; font-size: calc(1.35vw + 10px);">
+                        - подвижность зубов<br>
+                        - кровоточивость десны при чистке зубов или приеме пищи.<br>
+                        -покраснение (гиперемия) десневого края
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_services_cart py-xl-5 py-lg-4 py-md-3 py-sm-2"
+             style="background-image: url({% static 'index/img/cart_from_services.png' %}); margin-top: 100px;">
+        <div class="container service_map_container ps-xl-5 ps-lg-5 ps-md-0 ps-sm-0 d-flex justify-content-xl-start justify-content-lg-start justify-content-md-center justify-content-sm-center my-xl-5 my-lg-4 my-md-3 my-sm-2">
+            <div class="contacts-cart p-3 ms-xl-5 ms-lg-5 ms-md-0 ms-sm-0 d-flex flex-column justify-content-start align-items-start p-5"
+                 style="background-color: white; height: auto; width: fit-content;">
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center">
+                    <img src="{% static 'index/img/phone.svg' %}" alt="" class="me-2">
+                    Телефон
+                </h2>
+                <p class="contacts-cart-content">
+                    +7 (000) 000-00-00
+                    <br>
+                    +7 (000) 000-00-01
+                </p>
+                <h2 class="contacts-cart-title mb-3 d-flex align-items-center mt-4">
+                    <img src="{% static 'index/img/time_circle.svg' %}" alt="" class="me-2">
+                    График работы
+                </h2>
+                <p class="contacts-cart-content">
+                    Пн-Пт: с 09:00 до 18:00
+                </p>
+                <button type="button"
+                        class="btn specialist-sign-up-button service_button mt-4 me-xl-4 mb-xl-0 mb-lg-3 mb-md-3 mb-sm-3 align-self-xl-start align-self-lg-start align-self-md-center align-self-sm-center"
+                        style="font-size: 16px"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal1">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'index/js/beerSlider.js' %}"></script>
+
+    <script>
+        new BeerSlider(document.getElementById(`slider`));
+        new BeerSlider(document.getElementById(`slider1`));
+    </script>
+{% endblock %}

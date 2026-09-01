@@ -1,0 +1,70 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Партнёрам</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/work.svg' %}" alt="">
+                        Партнёрам
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 wrapper-shadow partner-wrapper-1 mb-4 p-xl-5 p-md-3 p-sm-3">
+                    <h2 class="partner-title fw-bold text-sm-center text-xl-start text-sm-center"
+                        style="max-width: 1140px">"DENTAL DEMO", официальный представитель компаниий
+                        </h2>
+                    <p class="mb-3 partner-text">Мы предлагаем для Ваших пациентов замечательную продукцию по
+                        профилактике стоматологических заболеваний, вашим врачам стоматологам товары для каждодневной
+                        практики. Ассортимент постоянно расширяется и обновляется.</p>
+                    <p class="mb-3 partner-text">
+                        Ваши клиенты будут счастливы избавиться в кротчайшие сроки от проблем.</p>
+                    <p class="mb-3 partner-text">В нашем каталоге представлена большая линейка продукции с
+                        хлоргексидином, что немаловажно для людей страдающих такими заболеваниями, как сахарный диабет,
+                        заболевания сердца, а также для пациентов прошедших хирургическое лечение, например постановка
+                        имплантата.</p>
+
+
+                    <p class="mb-0 partner-text">Преимущества работать с нами:</p>
+                    <ul>
+                        <li>Товар вы получите в кратчайшие сроки 1-3 дня</li>
+                        <li>Получаете товар и не платите за доставку.</li>
+                        <li>Минимальный заказ от 10000</li>
+                        <li>Любой товар, вы можете посмотреть и оценить физически, пригласив менеджера в стоматологию
+                            или приехав в наш шоу-рум.
+                        </li>
+                        <li>Вы можете участвовать в акциях и скидках.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 wrapper-shadow partner-wrapper d-flex justify-content-xl-between justify-content-md-center justify-content-sm-center align-items-center flex-xl-row flex-md-column flex-sm-column pe-0">
+                    <div class="w-xl-50 d-flex flex-column justify-content-xl-start justify-content-md-center justify-content-sm-center px-3 py-5">
+                        <h2 class="partner-title fw-bold w-75 mb-3 align-self-xl-start align-self-md-center align-self-sm-center">
+                            Мы рады сотрудничать с клиниками и докторами.</h2>
+                        <p class="mb-5 partner-text align-self-xl-start align-self-md-center align-self-sm-center">
+                            Следите за новинками в товарах для медицины и стоматологии на нашем сайте и на
+                            сайте</p>
+                        <a href="https://www.curaprox.ru/" target="_blank"
+                           class="btn partner-link set-review-button d-flex justify-content-center align-items-center align-self-xl-start align-self-md-center align-self-sm-center">Посмотреть</a>
+                    </div>
+                    <div class="w-xl-50 d-flex justify-content-xl-end justify-content-lg-center justify-content-md-center justify-content-sm-center">
+                        <img src="{% static 'index/img/curaprox.png' %}" alt="" class="partner-img img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

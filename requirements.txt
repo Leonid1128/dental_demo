@@ -1,0 +1,17 @@
+﻿asgiref==3.6.0
+crispy-bootstrap5==0.7
+Django==4.1.7
+django-crispy-forms==2.0
+django-extensions==3.2.1
+django-js-asset==2.0.0
+django-tinymce==3.6.1
+django_debug_toolbar==3.8.1
+greenlet
+Pillow
+python-slugify==8.0.1
+SQLAlchemy==2.0.7
+sqlparse==0.4.3
+text-unidecode==1.3
+typing_extensions==4.5.0
+tzdata==2023.2
+python-decouple

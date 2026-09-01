@@ -1,0 +1,255 @@
+{% extends 'index/base.html' %}
+{% load crispy_forms_tags %}
+{% load crispy_forms_filters %}
+{% load static %}
+{% load rating_tags %}
+{% block extrastyle %}
+    <script src="{% static 'index/js/validate.js' %}"></script>
+{% endblock %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Отзывы</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-xl-8 col-lg-6 col-md-10 col-sm-10 mx-auto mb-3">
+                    <div class="d-flex justify-content-center">
+                        {% if messages %}
+                            <ul class="messages p-0">
+                                {% for message in messages %}
+
+                                    <div class="alert alert-success {{ message.tags }}" role="alert">
+                                        <h5 class="alert-heading">{{ message }}</h5>
+                                        <p>Спасибо за отзыв</p>
+                                    </div>
+
+                                {% endfor %}
+                            </ul>
+
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex align-items-center my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h2 class="popular-services-title">
+                        <img src="{% static 'index/img/chat.svg' %}" alt="">
+                        Отзывы
+                    </h2>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 align-items-center d-flex justify-content-center justify-content-xl-end justify-content-lg-end justify-content-md-center justify-content-sm-center">
+                    <button type="button" class="btn set-review-button mb-2" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal">
+                        Оставить отзыв
+                    </button>
+                </div>
+            </div>
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                 aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered d-flex justify-content-center">
+                    <div class="modal-content p-2 d-flex w-100 modal-set-review">
+                        <button type="button" class="btn-close align-self-end" data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+                        <h3 class="align-self-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                 class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                      d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                            </svg>
+                            Ваш отзыв
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#AE4792"
+                                 class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                      d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"></path>
+                            </svg>
+                        </h3>
+
+                        <div class="star-source">
+                            <style>
+                                svg {
+                                    width: 3rem;
+                                    height: 3rem;
+                                    padding: 0.15rem;
+                                }
+
+                                input[name="star"] {
+                                    display: inline-block;
+                                    width: 0;
+                                    opacity: 0;
+                                    margin-left: -2px;
+                                }
+
+                                .star-source {
+                                    width: 0;
+                                    height: 0;
+                                    visibility: hidden;
+                                }
+
+                                .star {
+                                    color: transparent;
+                                    transition: color 0.2s ease-in-out;
+                                }
+
+                                .star-container {
+                                    display: flex;
+                                    flex-direction: row-reverse;
+                                    justify-content: start;
+                                    align-items: center;
+                                }
+
+                                label:hover ~ label .star,
+                                svg.star:hover,
+                                input[name="star"]:focus ~ label .star,
+                                input[name="star"]:checked ~ label .star {
+                                    color: #d62a9d;
+                                }
+
+                                input[name="star"]:checked + label .star {
+                                    animation: starred 0.5s;
+                                }
+
+                                input[name="star"]:checked + label {
+                                    animation: scaleup 1s;
+                                }
+
+                                @keyframes scaleup {
+                                    from {
+                                        transform: scale(1.2);
+                                    }
+                                    to {
+                                        transform: scale(1);
+                                    }
+                                }
+
+                                @keyframes starred {
+                                    from {
+                                        color: #600040;
+                                    }
+                                    to {
+                                        color: #d62a9d;
+                                    }
+                                }
+                            </style>
+                            <svg>
+                                <linearGradient x1="50%" y1="5.41294643%" x2="87.5527344%" y2="65.4921875%"
+                                                id="grad">
+                                    <stop stop-color="#bf209f" offset="0%"></stop>
+                                    <stop stop-color="#d62a9d" offset="60%"></stop>
+                                    <stop stop-color="#ED009E" offset="100%"></stop>
+                                </linearGradient>
+                                <symbol id="star" viewBox="153 89 106 108">
+                                    <polygon id="star-shape" stroke="url(#grad)" stroke-width="5"
+                                             fill="currentColor"
+                                             points="206 162.5 176.610737 185.45085 189.356511 150.407797 158.447174 129.54915 195.713758 130.842203 206 95 216.286242 130.842203 253.552826 129.54915 222.643489 150.407797 235.389263 185.45085"></polygon>
+                                </symbol>
+                            </svg>
+
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" class="my-2 customValid" novalidate>
+                                {% csrf_token %}
+                                <div class="star-container">
+                                    <input type="radio" name="star" id="five" value="5"
+                                           autocomplete="off" required>
+                                    <label for="five">
+                                        <svg class="star">
+                                            <use xlink:href="#star"></use>
+                                        </svg>
+                                    </label>
+                                    <input type="radio" name="star" id="four" value="4"
+                                           autocomplete="off" required>
+                                    <label for="four">
+                                        <svg class="star">
+                                            <use xlink:href="#star"></use>
+
+                                        </svg>
+                                    </label>
+                                    <input type="radio" name="star" id="three" value="3"
+                                           autocomplete="off" required>
+                                    <label for="three">
+                                        <svg class="star">
+                                            <use xlink:href="#star"></use>
+
+                                        </svg>
+                                    </label>
+                                    <input type="radio" name="star" id="two" value="2"
+                                           autocomplete="off" required>
+                                    <label for="two">
+                                        <svg class="star">
+                                            <use xlink:href="#star"></use>
+
+                                        </svg>
+                                    </label>
+                                    <input type="radio" name="star" id="one" value="1"
+                                           autocomplete="off" required>
+                                    <label for="one">
+                                        <svg class="star">
+                                            <use xlink:href="#star"></use>
+                                        </svg>
+                                    </label>
+                                    <div class="invalid-feedback">Пожалуйста, выберите оценку</div>
+                                </div>
+
+
+                                <div class="mt-3">
+                                    {{ form.username }}
+                                    <div class="invalid-feedback feedback-pos mb-3">
+                                        Пожалуйста, введите ваше имя
+                                    </div>
+
+                                </div>
+                                <div class="">
+                                    {{ form.review_text }}
+                                    <div class="invalid-feedback feedback-pos mb-3">
+                                        Пожалуйста, введите отзыв
+                                    </div>
+                                </div>
+
+
+                                <div class="d-flex justify-content-center py-3">
+                                    <button type="submit" class="btn set-review-button">
+                                        Оставить отзыв
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                {% for r in reviews %}
+                    <div class="col-xl-6 col-md-12 col-sm-12 d-flex flex-row justify-content-center">
+                        <div class="index-review-card w-100 mb-3">
+                            <div class="d-flex flex-column align-items-start p-4 pb-2">
+                                <div class="mb-3">
+                                    {% for s in r.star|stars %}
+                                        <img src="{% static 'index/img/star.svg' %}" alt="★">
+                                    {% endfor %}
+                                </div>
+                                <p class="index-review-text w-5">
+                                    {{ r.review_text }}
+                                </p>
+                                <p class="index-review-username">
+                                    {{ r.username }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

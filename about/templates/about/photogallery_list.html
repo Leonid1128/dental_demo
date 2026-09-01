@@ -1,0 +1,38 @@
+{% extends 'index/base.html' %}
+{% load static %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+        <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}" class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Галереи</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/gallery.svg' %}" alt="">
+                        Фотоальбомы
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                {% for g in gallery %}
+                    <div class="col-xl-3 col-md-6 col-sm-12">
+                        <a href="{{ g.get_absolute_url }}"
+                           class="d-flex flex-column justify-content-center align-items-center gallery-card">
+                            <img src="{% static 'index/img/folder.svg' %}" style="width: 136px;height: 128px;">
+                            <h2 class="gallery-name">
+                                {{ g.title }}
+                            </h2>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% include 'index/base.html' %}
+{% load static %}
+{% block extrastyle %}
+    <link rel="stylesheet" href="{% static 'index/css/beerSlider.css' %}">
+{% endblock %}
+{% block content %}
+    <section>
+        <div class="container pb-xl-5 pb-lg-4 pb-md-3 pb-sm-2">
+            <div class="d-flex mx-auto mt-4">
+                <nav style="--bs-breadcrumb-divider: '>';"
+                     aria-label="breadcrumb" class="breadcrumb-navigate">
+                    <ol class="breadcrumb px-5 py-2 d-flex flex-row align-items-center breadcrumb-wrapper">
+                        <li class="breadcrumb-item"><a href="{% url 'index:index' %}"
+                                                       class="breadcrumb-link">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Примеры работ</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12 my-xl-4 my-lg-3 my-mb-2 my-sm-2">
+                    <h1 class="popular-services-title">
+                        <img src="{% static 'index/img/bookmark.svg' %}" alt="">
+                        Примеры работ
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                <style>
+                    .beer-reveal[data-beer-label]:after {
+                        margin-right: 10px;
+                    }
+
+                    .beer-slider[data-beer-label]:after {
+                        margin-left: 10px;
+                    }
+
+                    .inf-tx {
+                        overflow: hidden;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 6;
+                        -webkit-box-orient: vertical;
+                        line-height: 1.3em;
+
+                    }
+                </style>
+                {% for e in work_examples %}
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 p-xl-5 p-lg-4 p-mb-2 p-sm-1 d-flex flex-column justify-content-start"
+                         style=" padding-top: 0!important;">
+                        <div class="w-auto d-flex mt-4 justify-content-between">
+                            <h2 class="before-head">
+                                До
+                            </h2>
+                            <h2 class="after-head">
+                                После
+                            </h2>
+                        </div>
+                        <div id="slider{{ forloop.counter }}" class="beer-slider mx-auto"
+                             data-beer-label="{{ e.description_after|safe }}">
+                            <img src="{{ e.after.url }}" alt="">
+                            <div class="beer-reveal" data-beer-label="{{ e.description_before|safe }}">
+                                <img src="{{ e.before.url }}" alt="" style="height: inherit;">
+                            </div>
+                        </div>
+                        <div class="mt-3 p-2"
+                             style="border: 1px solid var(--base-color2); border-radius: 20px; height: 160px; display:flex; align-items: center;">
+                            {% if e.description %}
+
+                                <p class="text-center mb-0 inf-tx" style="font-size: clamp(14px, 1.8vw, 16px)">
+                                    {{ e.description }}
+                                </p>
+
+                            {% endif %}
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+            {% if page_obj.has_other_pages %}
+                <nav aria-label="Page navigation bootstrap">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item"><a class="page-link" style="border-radius: 90px"
+                                                     href="?page={{ page_obj.previous_page_number }}"><span
+                                    aria-hidden="true">&laquo;</span></a></li>
+                        {% endif %}
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <li class="page-item active" aria-current="page"><span
+                                        class="page-link">{{ num }}</span>
+                                </li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if page_obj.has_next %}
+                            <li class="page-item"><a class="page-link" style="border-radius: 90px"
+                                                     href="?page={{ page_obj.next_page_number }}"><span
+                                    aria-hidden="true">&raquo;</span></a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        </div>
+    </section>
+    <script src="{% static 'index/js/beerSlider.js' %}"></script>
+    <script>
+        for (let i = 1; i <= 10; i++) {
+            new BeerSlider(document.getElementById(`slider${i}`));
+        }
+    </script>
+{% endblock %}
